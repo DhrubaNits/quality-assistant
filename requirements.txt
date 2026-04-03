@@ -1,0 +1,7 @@
+streamlit
+openai
+requests
+pypdf
+sentence-transformers
+faiss-cpu
+numpy
