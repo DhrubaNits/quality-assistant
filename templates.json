@@ -1,0 +1,29 @@
+{
+  "referral": {
+    "name": "Referral Intake Flow",
+    "match_keywords": ["referral", "intake", "worklist", "schedule"],
+    "prefix": [
+      ["Test Case module/sub-module - CCD > New Referral Worklist", ""],
+      ["User Role - NA", ""],
+      ["User Setting - EMA set should have standard set up as in attached screenshots", ""],
+      ["Test Data - {{username}}, {{password}}", ""],
+      ["Test Technique - Blackbox", ""]
+    ],
+    "suffix": [
+      ["CRUD Operation - NA", ""],
+      ["Post Condition - NA", ""]
+    ]
+  },
+  "billing": {
+    "name": "Billing Flow",
+    "match_keywords": ["billing", "invoice", "payment"],
+    "prefix": [
+      ["Module - Billing", ""],
+      ["User Role - Billing Admin", ""],
+      ["Test Data - {{billing_user}}", ""]
+    ],
+    "suffix": [
+      ["Post Condition - Invoice generated", ""]
+    ]
+  }
+}

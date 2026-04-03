@@ -1,0 +1,179 @@
+2026-01-04 23:56:53,248 | INFO | [TPL] Auto-selected template: referral
+2026-01-04 23:57:09,314 | INFO | [TIMER] RAG build index took 6444.1 ms
+2026-01-04 23:57:09,318 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-04 23:57:09,334 | INFO | [TPL] Auto-selected template: referral
+2026-01-04 23:57:25,129 | INFO | [TIMER] RAG build index took 6885.0 ms
+2026-01-04 23:57:25,132 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-04 23:57:25,149 | INFO | [TPL] Auto-selected template: referral
+2026-01-04 23:57:25,209 | INFO | [TIMER] RAG retrieve took 58.3 ms
+2026-01-04 23:57:25,209 | INFO | [GEN] Starting generation
+2026-01-04 23:57:34,841 | INFO | [TIMER] LLM generate test cases took 9628.6 ms
+2026-01-04 23:57:34,847 | INFO | [GEN] Generated output length=1290 chars
+2026-01-04 23:57:57,287 | INFO | [TIMER] RAG build index took 6189.8 ms
+2026-01-04 23:57:57,290 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-04 23:57:57,304 | INFO | [TPL] Auto-selected template: referral
+2026-01-04 23:57:57,310 | INFO | [ADO] Creating Test Case | Title='New Referral Intake Screen - Save Referral Button' | Priority=1 | Tags='referral; intake; save; worklist; validation; error'
+2026-01-04 23:57:59,108 | INFO | [ADO] Response HTTP 200
+2026-01-04 23:57:59,112 | INFO | [TIMER] ADO create test case took 1801.8 ms
+2026-01-04 23:59:15,314 | INFO | [TIMER] RAG build index took 7015.3 ms
+2026-01-04 23:59:15,317 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-04 23:59:15,330 | INFO | [TPL] Auto-selected template: referral
+2026-01-04 23:59:15,333 | INFO | [ADO] Creating Test Case | Title='New Referral Intake Screen - Save Referral Button' | Priority=1 | Tags='referral; intake; save; worklist; validation; error'
+2026-01-04 23:59:16,764 | INFO | [ADO] Response HTTP 200
+2026-01-04 23:59:16,766 | INFO | [TIMER] ADO create test case took 1433.4 ms
+2026-01-05 00:01:30,394 | INFO | [TIMER] RAG build index took 7452.4 ms
+2026-01-05 00:01:30,397 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-05 00:01:30,412 | INFO | [TPL] Auto-selected template: referral
+2026-01-05 00:01:30,475 | INFO | [TIMER] RAG retrieve took 61.8 ms
+2026-01-05 00:01:30,476 | INFO | [GEN] Starting generation
+2026-01-05 00:01:37,529 | INFO | [TIMER] LLM generate test cases took 7050.0 ms
+2026-01-05 00:01:37,530 | INFO | [GEN] Generated output length=1287 chars
+2026-01-05 17:21:37,914 | INFO | [TPL] Auto-selected template: referral
+2026-01-05 17:24:33,244 | INFO | [TIMER] RAG build index took 5921.0 ms
+2026-01-05 17:24:33,245 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-05 17:24:33,253 | INFO | [TPL] Auto-selected template: referral
+2026-01-05 17:26:02,659 | INFO | [TIMER] RAG build index took 5856.7 ms
+2026-01-05 17:26:02,660 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-05 17:26:02,668 | INFO | [TPL] Auto-selected template: referral
+2026-01-05 17:26:02,702 | INFO | [TIMER] RAG retrieve took 33.8 ms
+2026-01-05 17:26:02,703 | INFO | [GEN] Starting generation
+2026-01-05 17:26:07,993 | INFO | [TIMER] LLM generate test cases took 5288.0 ms
+2026-01-05 17:26:07,994 | INFO | [GEN] Generated output length=1127 chars
+2026-01-05 17:26:27,404 | INFO | [TIMER] RAG build index took 6002.8 ms
+2026-01-05 17:26:27,406 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-05 17:26:27,412 | INFO | [TPL] Auto-selected template: referral
+2026-01-05 17:26:27,415 | INFO | [ADO] Creating Test Case | Title='New Referral Intake Screen - Save Referral Button' | Priority=1 | Tags='referral; intake; save; worklist; error; validation'
+2026-01-05 17:26:30,546 | INFO | [ADO] Response HTTP 200
+2026-01-05 17:26:30,549 | INFO | [TIMER] ADO create test case took 3134.8 ms
+2026-01-05 17:43:15,848 | INFO | [TIMER] RAG build index took 5426.1 ms
+2026-01-05 17:43:15,849 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-05 17:43:15,858 | INFO | [TPL] Auto-selected template: referral
+2026-01-05 17:43:15,862 | INFO | [CHAT] User: Help me to understand what referral creation?
+2026-01-05 17:43:15,885 | INFO | [TIMER] RAG retrieve took 21.9 ms
+2026-01-05 17:43:24,985 | INFO | [CHAT] Assistant response length=2346
+2026-01-11 23:25:39,190 | INFO | [TIMER] ADO fetch PBI took 1631.0 ms
+2026-01-11 23:25:39,191 | INFO | [PBI] Fetched PBI id=13 title='New Referral Intake Screen - Save Referral Button' attachments=0 figma_links=1
+2026-01-11 23:25:39,201 | INFO | [TPL] Auto-selected template: referral
+2026-01-11 23:26:08,441 | INFO | [TIMER] ADO fetch PBI took 983.3 ms
+2026-01-11 23:26:08,442 | INFO | [PBI] Fetched PBI id=13 title='New Referral Intake Screen - Save Referral Button' attachments=0 figma_links=1
+2026-01-11 23:26:08,455 | INFO | [TPL] Auto-selected template: referral
+2026-01-11 23:58:52,082 | INFO | [TIMER] ADO read work item took 1126.9 ms
+2026-01-11 23:58:52,087 | INFO | [PBI] Fetched work item 13 | figma_links=1 | attachments=0
+2026-01-11 23:58:52,114 | INFO | [TPL] Auto-selected template: referral
+2026-01-11 23:59:00,229 | INFO | [REQ] Validating requirement
+2026-01-11 23:59:14,823 | INFO | [TIMER] LLM call took 14593.6 ms
+2026-01-11 23:59:14,831 | INFO | [REQ] Result verdict=FAIL score=60
+2026-01-11 23:59:14,832 | INFO | [TPL] Auto-selected template: referral
+2026-01-11 23:59:46,173 | INFO | [TIMER] ADO add comment took 1276.2 ms
+2026-01-11 23:59:46,176 | INFO | [REQ] Posted comment to PBI 13 status=200
+2026-01-11 23:59:46,180 | INFO | [TPL] Auto-selected template: referral
+2026-01-12 00:00:25,393 | INFO | [TPL] Auto-selected template: referral
+2026-01-12 00:00:26,482 | INFO | [TPL] Auto-selected template: referral
+2026-01-12 00:00:46,029 | INFO | [TPL] Auto-selected template: referral
+2026-01-12 00:01:02,240 | INFO | [TIMER] RAG build index took 5450.4 ms
+2026-01-12 00:01:02,243 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-12 00:01:02,253 | INFO | [TPL] Auto-selected template: referral
+2026-01-12 00:01:15,068 | INFO | [TIMER] RAG build index took 7761.3 ms
+2026-01-12 00:01:15,069 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-12 00:01:15,079 | INFO | [TPL] Auto-selected template: referral
+2026-01-12 00:01:16,120 | INFO | [TIMER] ADO create task took 1039.3 ms
+2026-01-12 00:01:17,369 | INFO | [TIMER] ADO create task took 1248.1 ms
+2026-01-12 00:01:18,531 | INFO | [TIMER] ADO create task took 1161.3 ms
+2026-01-12 00:01:18,534 | INFO | [TASK] Created tasks under PBI 13: [{'task': 'Test Case Design', 'http': 200}, {'task': 'Test Case Peer Review', 'http': 200}, {'task': 'Test Case Execution', 'http': 200}]
+2026-01-12 00:01:45,771 | INFO | [TIMER] RAG build index took 6065.3 ms
+2026-01-12 00:01:45,773 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-12 00:01:45,783 | INFO | [TPL] Auto-selected template: referral
+2026-01-12 00:01:45,823 | INFO | [TIMER] RAG retrieve took 38.1 ms
+2026-01-12 00:01:45,823 | INFO | [GEN] Generating test cases
+2026-01-12 00:02:03,438 | INFO | [TIMER] LLM call took 17614.8 ms
+2026-01-12 00:02:03,440 | INFO | [GEN] Output chars=3169 parsed=5
+2026-01-12 00:02:18,476 | INFO | [TIMER] RAG build index took 5366.7 ms
+2026-01-12 00:02:18,477 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-12 00:02:18,487 | INFO | [TPL] Auto-selected template: referral
+2026-01-12 00:02:18,494 | INFO | [ADO] Create Test Case | Title='New Referral Intake Screen - Save Referral Button' | Priority=1 | Tags='referral; intake; save; worklist; mandatory; file'
+2026-01-12 00:02:19,461 | INFO | [ADO] Response HTTP 200
+2026-01-12 00:02:19,463 | INFO | [TIMER] ADO create test case took 969.2 ms
+2026-01-12 00:02:19,464 | INFO | [ADO] Create Test Case | Title='New Referral Intake Screen - Missing Mandatory Fields' | Priority=1 | Tags='referral; intake; error; mandatory; validation'
+2026-01-12 00:02:20,669 | INFO | [ADO] Response HTTP 200
+2026-01-12 00:02:20,671 | INFO | [TIMER] ADO create test case took 1207.2 ms
+2026-01-12 00:02:20,671 | INFO | [ADO] Create Test Case | Title='New Referral Intake Screen - Invalid Data' | Priority=2 | Tags='referral; intake; error; validation; invalid'
+2026-01-12 00:02:21,982 | INFO | [ADO] Response HTTP 200
+2026-01-12 00:02:21,984 | INFO | [TIMER] ADO create test case took 1313.2 ms
+2026-01-12 00:02:21,985 | INFO | [ADO] Create Test Case | Title='New Referral Intake Screen - Unsupported File Type' | Priority=2 | Tags='referral; intake; file; error; unsupported'
+2026-01-12 00:02:23,018 | INFO | [ADO] Response HTTP 200
+2026-01-12 00:02:23,021 | INFO | [TIMER] ADO create test case took 1036.1 ms
+2026-01-12 00:02:23,021 | INFO | [ADO] Create Test Case | Title='New Referral Intake Screen - Save Referral Without File' | Priority=3 | Tags='referral; intake; save; worklist; no-file'
+2026-01-12 00:02:24,022 | INFO | [ADO] Response HTTP 200
+2026-01-12 00:02:24,025 | INFO | [TIMER] ADO create test case took 1003.4 ms
+2026-01-14 00:43:46,745 | INFO | [TIMER] ADO read work item took 1785.2 ms
+2026-01-14 00:43:46,748 | INFO | [PBI] Fetched work item 13 | figma_links=1 | attachments=0
+2026-01-14 00:43:46,764 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 00:44:25,585 | INFO | [REQ] Validating requirement
+2026-01-14 00:44:42,166 | INFO | [TIMER] LLM call took 16580.8 ms
+2026-01-14 00:44:42,225 | INFO | [REQ] Result verdict=FAIL score=60
+2026-01-14 00:44:42,232 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 01:07:21,959 | INFO | [TIMER] ADO read work item took 1643.1 ms
+2026-01-14 01:07:21,963 | INFO | [PBI] Fetched work item 13 | figma_links=1 | attachments=0
+2026-01-14 01:07:21,977 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 01:07:36,386 | INFO | [REQ] Validating requirement
+2026-01-14 01:07:47,098 | INFO | [TIMER] LLM call took 10712.0 ms
+2026-01-14 01:07:47,153 | INFO | [REQ] Result verdict=FAIL score=60
+2026-01-14 01:07:47,160 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 01:08:57,223 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 01:09:01,789 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 01:09:01,795 | INFO | [GEN] Generating test cases
+2026-01-14 01:09:11,082 | INFO | [TIMER] LLM call took 9286.2 ms
+2026-01-14 01:09:12,247 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 01:09:12,251 | INFO | [GEN] Generating test cases
+2026-01-14 01:09:26,501 | INFO | [TIMER] LLM call took 14249.4 ms
+2026-01-14 01:09:26,504 | INFO | [GEN] Output chars=3361 parsed=5
+2026-01-14 01:21:54,780 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 14:30:35,042 | INFO | [TIMER] RAG build index took 7370.4 ms
+2026-01-14 14:30:35,046 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-14 14:30:48,466 | INFO | [TIMER] RAG build index took 6375.4 ms
+2026-01-14 14:30:48,469 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-14 14:30:51,214 | INFO | [TIMER] ADO read work item took 2730.7 ms
+2026-01-14 14:30:51,216 | INFO | [PBI] Fetched work item 13 | figma_links=1 | attachments=0
+2026-01-14 14:30:51,248 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 14:31:05,858 | INFO | [TIMER] RAG build index took 7848.6 ms
+2026-01-14 14:31:05,861 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-14 14:31:05,887 | INFO | [REQ] Validating requirement
+2026-01-14 14:31:17,815 | INFO | [TIMER] LLM call took 11927.9 ms
+2026-01-14 14:31:17,831 | INFO | [REQ] Result verdict=FAIL score=60
+2026-01-14 14:31:17,836 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 15:17:20,580 | INFO | [TIMER] RAG build index took 6201.0 ms
+2026-01-14 15:17:20,584 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-14 15:17:22,148 | INFO | [TIMER] ADO add comment took 1530.7 ms
+2026-01-14 15:17:22,151 | INFO | [REQ] Posted comment to PBI 13 status=200
+2026-01-14 15:17:22,162 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 15:18:16,079 | INFO | [TIMER] RAG build index took 6253.8 ms
+2026-01-14 15:18:16,082 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-14 15:18:16,112 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 15:18:27,008 | INFO | [TIMER] RAG build index took 6169.4 ms
+2026-01-14 15:18:27,011 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-14 15:18:27,036 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 15:18:27,129 | INFO | [TIMER] RAG retrieve took 88.7 ms
+2026-01-14 15:18:27,130 | INFO | [GEN] Generating test cases
+2026-01-14 15:18:41,986 | INFO | [TIMER] LLM call took 14856.3 ms
+2026-01-14 15:18:41,991 | INFO | [GEN] Output chars=3211 parsed=5
+2026-01-14 15:19:03,812 | INFO | [TIMER] RAG build index took 6222.4 ms
+2026-01-14 15:19:03,814 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-14 15:19:03,845 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 15:19:42,701 | INFO | [TIMER] RAG build index took 6105.9 ms
+2026-01-14 15:19:42,704 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-14 15:19:42,737 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 15:19:51,730 | INFO | [TIMER] RAG build index took 6135.4 ms
+2026-01-14 15:19:51,732 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-14 15:19:51,766 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 15:19:51,782 | INFO | [LEARN] Saved approved example | feature=referral | title=Save Referral to Worklist Functionality
+2026-01-14 15:20:30,767 | INFO | [TIMER] RAG build index took 7668.1 ms
+2026-01-14 15:20:30,770 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-14 15:20:30,803 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 15:20:30,822 | INFO | [ADO] Create Test Case | Title='Save Referral to Worklist Functionality' | Priority=1 | Tags='referral; intake; save; worklist; mandatory; file' | LinkPBI=13
+2026-01-14 15:20:32,495 | INFO | [ADO] Response HTTP 200
+2026-01-14 15:20:32,498 | INFO | [TIMER] ADO create test case took 1675.7 ms
+2026-01-14 15:51:57,542 | INFO | [TIMER] RAG build index took 6201.0 ms
+2026-01-14 15:51:57,545 | INFO | [RAG] Indexed doc '📄 Referral Intake UI Specification.pdf' chunks=2
+2026-01-14 15:51:57,574 | INFO | [TPL] Auto-selected template: referral
+2026-01-14 15:51:57,589 | INFO | [LEARN] Saved approved example | feature=referral | title=Save Referral to Worklist Functionality
+2026-04-03 15:33:01,150 | INFO | [MEM] Cleared chat memory

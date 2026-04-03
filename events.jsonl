@@ -1,0 +1,7 @@
+{"ts": "2026-01-14 14:30:51", "event": "pbi_fetched", "pbi_id": 13, "figma_links": 1, "attachments": 0}
+{"ts": "2026-01-14 14:31:17", "event": "requirement_validation", "verdict": "FAIL", "score": 60}
+{"ts": "2026-01-14 15:17:22", "event": "pbi_comment_posted", "pbi_id": 13, "status": 200}
+{"ts": "2026-01-14 15:18:41", "event": "testcases_generated", "count": 5}
+{"ts": "2026-01-14 15:19:51", "event": "testcase_approved", "title": "Save Referral to Worklist Functionality", "feature": "referral"}
+{"ts": "2026-01-14 15:20:32", "event": "testcase_pushed", "title": "Save Referral to Worklist Functionality", "status": 200}
+{"ts": "2026-01-14 15:51:57", "event": "testcase_approved", "title": "Save Referral to Worklist Functionality", "feature": "referral"}
