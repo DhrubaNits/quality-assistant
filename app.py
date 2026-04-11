@@ -365,9 +365,12 @@ def build_steps_xml(steps: List[str], expected: List[str]) -> str:
 # -----------------------------
 def ado_secrets_ok() -> bool:
     return bool(
-        st.secrets.get("AZURE_DEVOPS_ORG")
-        and st.secrets.get("AZURE_DEVOPS_PROJECT")
-        and st.secrets.get("AZURE_DEVOPS_PAT")
+        os.getenv("AZURE_DEVOPS_ORG")
+        os.getenv("AZURE_DEVOPS_PROJECT")
+        os.getenv("AZURE_DEVOPS_PAT")
+        //st.secrets.get("AZURE_DEVOPS_ORG")
+        //and st.secrets.get("AZURE_DEVOPS_PROJECT")
+        //and st.secrets.get("AZURE_DEVOPS_PAT")
     )
 
 
@@ -566,7 +569,9 @@ def ado_create_task(
 # -----------------------------
 # OpenAI (LLM)
 # -----------------------------
-api_key = st.secrets.get("OPENAI_API_KEY")
+import os
+os.getenv("OPENAI_API_KEY")
+//api_key = st.secrets.get("OPENAI_API_KEY")
 if not api_key:
     st.error("OPENAI_API_KEY not found. Add it to .streamlit/secrets.toml")
     st.stop()
