@@ -82,7 +82,9 @@ def timed(name: str):
             finally:
                 ms = (time.perf_counter() - start) * 1000
                 logger.info(f"[TIMER] {name} took {ms:.1f} ms")
+
         return wrapper
+
     return deco
 
 
@@ -190,14 +192,22 @@ def apply_template(
         cleaned_steps.append(a)
         cleaned_expected.append(e)
 
-    prefix_s = [str(x[0]).strip() for x in prefix if isinstance(x, (list, tuple)) and len(x) >= 1]
+    prefix_s = [
+        str(x[0]).strip()
+        for x in prefix
+        if isinstance(x, (list, tuple)) and len(x) >= 1
+    ]
     prefix_e = [
         str(x[1]).strip() if len(x) >= 2 else ""
         for x in prefix
         if isinstance(x, (list, tuple)) and len(x) >= 1
     ]
 
-    suffix_s = [str(x[0]).strip() for x in suffix if isinstance(x, (list, tuple)) and len(x) >= 1]
+    suffix_s = [
+        str(x[0]).strip()
+        for x in suffix
+        if isinstance(x, (list, tuple)) and len(x) >= 1
+    ]
     suffix_e = [
         str(x[1]).strip() if len(x) >= 2 else ""
         for x in suffix
@@ -269,7 +279,14 @@ def clean_ado_title(title: str, max_len: int = 255) -> str:
 
     t = t.splitlines()[0].strip()
 
-    cut_markers = ["Priority:", "Steps:", "Preconditions:", "Test Data:", "Tags:", "Traceability:"]
+    cut_markers = [
+        "Priority:",
+        "Steps:",
+        "Preconditions:",
+        "Test Data:",
+        "Tags:",
+        "Traceability:",
+    ]
     low = t.lower()
     cut_idx = None
     for m in cut_markers:
@@ -331,7 +348,9 @@ def encode_project(project: str) -> str:
     return quote(project, safe="")
 
 
-def ado_auth_headers(pat: str, content_type: str = "application/json") -> Dict[str, str]:
+def ado_auth_headers(
+    pat: str, content_type: str = "application/json"
+) -> Dict[str, str]:
     auth = base64.b64encode(f":{pat}".encode("utf-8")).decode("utf-8")
     return {
         "Content-Type": content_type,
@@ -366,11 +385,11 @@ def build_steps_xml(steps: List[str], expected: List[str]) -> str:
 def ado_secrets_ok() -> bool:
     return bool(
         os.getenv("AZURE_DEVOPS_ORG")
-        os.getenv("AZURE_DEVOPS_PROJECT")
-        os.getenv("AZURE_DEVOPS_PAT")
-        //st.secrets.get("AZURE_DEVOPS_ORG")
-        //and st.secrets.get("AZURE_DEVOPS_PROJECT")
-        //and st.secrets.get("AZURE_DEVOPS_PAT")
+        and os.getenv("AZURE_DEVOPS_PROJECT")
+        and os.getenv("AZURE_DEVOPS_PAT")
+        # st.secrets.get("AZURE_DEVOPS_ORG")
+        # and st.secrets.get("AZURE_DEVOPS_PROJECT")
+        # and st.secrets.get("AZURE_DEVOPS_PAT")
     )
 
 
@@ -466,16 +485,28 @@ def create_ado_test_case(
 
     body = [
         {"op": "add", "path": "/fields/System.Title", "value": safe_title},
-        {"op": "add", "path": "/fields/Microsoft.VSTS.Common.Priority", "value": int(priority)},
+        {
+            "op": "add",
+            "path": "/fields/Microsoft.VSTS.Common.Priority",
+            "value": int(priority),
+        },
         {"op": "add", "path": "/fields/Microsoft.VSTS.TCM.Steps", "value": steps_xml},
     ]
 
     if safe_tags:
         body.append({"op": "add", "path": "/fields/System.Tags", "value": safe_tags})
     if area_path:
-        body.append({"op": "add", "path": "/fields/System.AreaPath", "value": area_path})
+        body.append(
+            {"op": "add", "path": "/fields/System.AreaPath", "value": area_path}
+        )
     if iteration_path:
-        body.append({"op": "add", "path": "/fields/System.IterationPath", "value": iteration_path})
+        body.append(
+            {
+                "op": "add",
+                "path": "/fields/System.IterationPath",
+                "value": iteration_path,
+            }
+        )
 
     if link_to_pbi_id:
         pbi_url = f"https://dev.azure.com/{org}/{project_enc}/_apis/wit/workItems/{int(link_to_pbi_id)}"
@@ -535,12 +566,16 @@ def ado_create_task(
     safe_title = clean_ado_title(title, max_len=255)
     safe_tags = normalize_tags(tags, max_len=400)
 
-    parent_url = f"https://dev.azure.com/{org}/{project_enc}/_apis/wit/workItems/{parent_id}"
+    parent_url = (
+        f"https://dev.azure.com/{org}/{project_enc}/_apis/wit/workItems/{parent_id}"
+    )
 
     body = [{"op": "add", "path": "/fields/System.Title", "value": safe_title}]
 
     if description.strip():
-        body.append({"op": "add", "path": "/fields/System.Description", "value": description})
+        body.append(
+            {"op": "add", "path": "/fields/System.Description", "value": description}
+        )
 
     if safe_tags:
         body.append({"op": "add", "path": "/fields/System.Tags", "value": safe_tags})
@@ -570,8 +605,9 @@ def ado_create_task(
 # OpenAI (LLM)
 # -----------------------------
 import os
+
 os.getenv("OPENAI_API_KEY")
-//api_key = st.secrets.get("OPENAI_API_KEY")
+# api_key = st.secrets.get("OPENAI_API_KEY")
 if not api_key:
     st.error("OPENAI_API_KEY not found. Add it to .streamlit/secrets.toml")
     st.stop()
@@ -606,19 +642,53 @@ def call_llm(messages: List[Dict[str, str]], temperature: float = 0.2) -> str:
 # Requirement Quality Gate (Step 1)
 # -----------------------------
 REQ_CHECKLIST = [
-    {"id": "R1", "name": "Title present and specific", "hint": "Title should include feature + action + scope"},
-    {"id": "R2", "name": "Description present (user story / context)", "hint": "As a <role>, I want <goal>, so that <value>"},
-    {"id": "R3", "name": "Acceptance Criteria present", "hint": "AC must be testable and measurable"},
-    {"id": "R4", "name": "AC is unambiguous", "hint": "Avoid 'should work', 'etc', 'properly', 'as expected'"},
-    {"id": "R5", "name": "Positive + Negative behavior described", "hint": "Validation/error paths ideally mentioned"},
-    {"id": "R6", "name": "Edge/boundary conditions mentioned", "hint": "Limits, max length, empty/null, special chars"},
-    {"id": "R7", "name": "Dependencies/assumptions listed", "hint": "Roles, permissions, environment, data setup"},
-    {"id": "R8", "name": "Attachments/links referenced if UI change", "hint": "Figma/spec/screenshots referenced"},
+    {
+        "id": "R1",
+        "name": "Title present and specific",
+        "hint": "Title should include feature + action + scope",
+    },
+    {
+        "id": "R2",
+        "name": "Description present (user story / context)",
+        "hint": "As a <role>, I want <goal>, so that <value>",
+    },
+    {
+        "id": "R3",
+        "name": "Acceptance Criteria present",
+        "hint": "AC must be testable and measurable",
+    },
+    {
+        "id": "R4",
+        "name": "AC is unambiguous",
+        "hint": "Avoid 'should work', 'etc', 'properly', 'as expected'",
+    },
+    {
+        "id": "R5",
+        "name": "Positive + Negative behavior described",
+        "hint": "Validation/error paths ideally mentioned",
+    },
+    {
+        "id": "R6",
+        "name": "Edge/boundary conditions mentioned",
+        "hint": "Limits, max length, empty/null, special chars",
+    },
+    {
+        "id": "R7",
+        "name": "Dependencies/assumptions listed",
+        "hint": "Roles, permissions, environment, data setup",
+    },
+    {
+        "id": "R8",
+        "name": "Attachments/links referenced if UI change",
+        "hint": "Figma/spec/screenshots referenced",
+    },
 ]
 
 
 def build_requirement_prompt(pbi_text: str) -> List[Dict[str, str]]:
-    checklist_text = "\n".join([f"- {c['id']}: {c['name']} (hint: {c['hint']})" for c in REQ_CHECKLIST])
+    checklist_text = "\n".join(
+        [f"- {c['id']}: {c['name']} (hint: {c['hint']})" for c in REQ_CHECKLIST]
+    )
     user = f"""
 You are validating a requirement (PBI) quality for QA readiness.
 
@@ -710,7 +780,9 @@ def build_index(chunks: List[str]):
 def retrieve_context(query: str, k: int = 4) -> str:
     if st.session_state.rag_index is None or st.session_state.rag_embedder is None:
         return ""
-    q_vec = st.session_state.rag_embedder.encode([query], convert_to_numpy=True).astype("float32")
+    q_vec = st.session_state.rag_embedder.encode([query], convert_to_numpy=True).astype(
+        "float32"
+    )
     _, ids = st.session_state.rag_index.search(q_vec, k)
     picked = []
     for i in ids[0]:
@@ -734,7 +806,9 @@ st.caption("Team member: Dhruba Kalita")
 # Session init (chat memory)
 if "messages" not in st.session_state:
     past = load_memory()
-    st.session_state.messages = past if past else [{"role": "system", "content": SYSTEM_MESSAGE}]
+    st.session_state.messages = (
+        past if past else [{"role": "system", "content": SYSTEM_MESSAGE}]
+    )
     save_memory(st.session_state.messages)
 
 # UI state
@@ -761,7 +835,9 @@ with st.sidebar:
         use_auto_template = False
     else:
         keys = list(templates.keys())
-        use_auto_template = st.checkbox("Auto-select template from PBI text", value=True)
+        use_auto_template = st.checkbox(
+            "Auto-select template from PBI text", value=True
+        )
         template_key = st.selectbox(
             "Select template (manual override)",
             keys,
@@ -775,15 +851,21 @@ with st.sidebar:
     st.caption("Upload SRS/BRD/API Spec as PDF (optional).")
 
     if PdfReader is None:
-        st.info("RAG deps missing (optional). Install:\npython -m pip install faiss-cpu sentence-transformers pypdf numpy")
+        st.info(
+            "RAG deps missing (optional). Install:\npython -m pip install faiss-cpu sentence-transformers pypdf numpy"
+        )
     else:
         doc = st.file_uploader("Upload PDF", type=["pdf"])
         if doc is not None:
             try:
                 reader = PdfReader(doc)
-                raw_text = "\n".join([(p.extract_text() or "") for p in reader.pages]).strip()
+                raw_text = "\n".join(
+                    [(p.extract_text() or "") for p in reader.pages]
+                ).strip()
                 if not raw_text:
-                    st.error("Could not extract text (PDF may be scanned). Try a text-based PDF.")
+                    st.error(
+                        "Could not extract text (PDF may be scanned). Try a text-based PDF."
+                    )
                 else:
                     chunks = chunk_text(raw_text)
                     with st.spinner("Indexing document..."):
@@ -843,7 +925,9 @@ with fetch_col1:
 with fetch_col2:
     fetch_clicked = st.button("Fetch PBI", disabled=not ado_secrets_ok())
 
-st.caption("Fetches Title, Description, Acceptance Criteria, Figma links, and attachments from ADO.")
+st.caption(
+    "Fetches Title, Description, Acceptance Criteria, Figma links, and attachments from ADO."
+)
 
 if fetch_clicked:
     try:
@@ -877,8 +961,17 @@ Acceptance Criteria:
         st.session_state.req_gate_result = None
 
         st.success("PBI fetched successfully.")
-        logger.info(f"[PBI] Fetched work item {wid} | figma_links={len(figma_links)} | attachments={len(attachments)}")
-        log_event("pbi_fetched", {"pbi_id": wid, "figma_links": len(figma_links), "attachments": len(attachments)})
+        logger.info(
+            f"[PBI] Fetched work item {wid} | figma_links={len(figma_links)} | attachments={len(attachments)}"
+        )
+        log_event(
+            "pbi_fetched",
+            {
+                "pbi_id": wid,
+                "figma_links": len(figma_links),
+                "attachments": len(attachments),
+            },
+        )
     except Exception as e:
         logger.exception("[PBI] Fetch failed")
         st.error(f"Failed to fetch PBI: {e}")
@@ -915,7 +1008,9 @@ with gate_col2:
         placeholder="optional",
     )
     validate_clicked = st.button("Validate Requirement")
-    post_comment_clicked = st.button("Post FAIL comment to PBI", disabled=not ado_secrets_ok())
+    post_comment_clicked = st.button(
+        "Post FAIL comment to PBI", disabled=not ado_secrets_ok()
+    )
 
 # checklist always visible
 with st.expander("📋 Requirement Checklist (ISO-29119 aligned)", expanded=True):
@@ -929,7 +1024,9 @@ if validate_clicked:
     else:
         try:
             logger.info("[REQ] Validating requirement")
-            out = call_llm(build_requirement_prompt(st.session_state.pbi_text), temperature=0.1)
+            out = call_llm(
+                build_requirement_prompt(st.session_state.pbi_text), temperature=0.1
+            )
             data = safe_json_loads(out)
             if not data:
                 st.error("Model returned invalid JSON. Check logs. (Tip: retry)")
@@ -953,7 +1050,9 @@ if validate_clicked:
                         )
                         st.caption(f"Fix: {it.get('fix','')}")
                 logger.info(f"[REQ] Result verdict={verdict} score={score}")
-                log_event("requirement_validation", {"verdict": verdict, "score": score})
+                log_event(
+                    "requirement_validation", {"verdict": verdict, "score": score}
+                )
         except Exception as e:
             logger.exception("[REQ] Validation failed")
             st.error(f"Validation failed: {e}")
@@ -972,7 +1071,10 @@ if post_comment_clicked:
                 score = gate.get("score", 0)
                 items = gate.get("items", []) or []
                 bullets = "\n".join(
-                    [f"- {i.get('id','')}: {i.get('issue','')} | Fix: {i.get('fix','')}" for i in items[:10]]
+                    [
+                        f"- {i.get('id','')}: {i.get('issue','')} | Fix: {i.get('fix','')}"
+                        for i in items[:10]
+                    ]
                 )
                 comment = f"""Requirement Quality Gate: FAIL ❌ (Score={score})
 
@@ -1008,12 +1110,19 @@ st.markdown("## 🧪 Generate Azure DevOps Test Cases (Step 2)")
 active_template_key = template_key if "template_key" in locals() else None
 active_template_cfg = template_cfg if "template_cfg" in locals() else None
 
-if templates and ("use_auto_template" in locals()) and use_auto_template and st.session_state.pbi_text.strip():
+if (
+    templates
+    and ("use_auto_template" in locals())
+    and use_auto_template
+    and st.session_state.pbi_text.strip()
+):
     auto_key = auto_select_template_key(st.session_state.pbi_text, templates)
     if auto_key:
         active_template_key = auto_key
         active_template_cfg = templates.get(auto_key)
-        st.info(f"Auto-selected template: {templates[auto_key].get('name', auto_key)} ({auto_key})")
+        st.info(
+            f"Auto-selected template: {templates[auto_key].get('name', auto_key)} ({auto_key})"
+        )
         logger.info(f"[TPL] Auto-selected template: {auto_key}")
 
 tc_col1, tc_col2, tc_col3 = st.columns([1, 1, 1])
@@ -1022,12 +1131,16 @@ with tc_col1:
 with tc_col2:
     include_boundary = st.checkbox("Include boundary/edge cases", value=True)
 with tc_col3:
-    default_priority = st.selectbox("Default Priority", [1, 2, 3], index=1, help="1=High,2=Medium,3=Low")
+    default_priority = st.selectbox(
+        "Default Priority", [1, 2, 3], index=1, help="1=High,2=Medium,3=Low"
+    )
 
 gen_clicked = st.button("Generate ADO Test Cases", disabled=not allow_generate)
 
 
-def parse_testcases_from_text(text: str, fallback_priority: int) -> List[Dict[str, Any]]:
+def parse_testcases_from_text(
+    text: str, fallback_priority: int
+) -> List[Dict[str, Any]]:
     blocks = re.split(r"\n(?=Test Case Title:)", text.strip())
     results: List[Dict[str, Any]] = []
 
@@ -1036,16 +1149,20 @@ def parse_testcases_from_text(text: str, fallback_priority: int) -> List[Dict[st
         if not b:
             continue
 
-        m_title = re.search(r"^Test Case Title:\s*(.+)$", b, flags=re.IGNORECASE | re.MULTILINE)
+        m_title = re.search(
+            r"^Test Case Title:\s*(.+)$", b, flags=re.IGNORECASE | re.MULTILINE
+        )
         title = clean_ado_title(m_title.group(1).strip()) if m_title else ""
 
         m_pri = re.search(r"^Priority:\s*(.+)$", b, flags=re.IGNORECASE | re.MULTILINE)
         priority_str = m_pri.group(1).strip() if m_pri else ""
 
         m_tags = re.search(r"^Tags:\s*(.*)$", b, flags=re.IGNORECASE | re.MULTILINE)
-        tags = (m_tags.group(1).strip() if m_tags else "")
+        tags = m_tags.group(1).strip() if m_tags else ""
 
-        m_steps = re.search(r"Steps:\s*(.*?)(?:\nTags:|$)", b, flags=re.IGNORECASE | re.DOTALL)
+        m_steps = re.search(
+            r"Steps:\s*(.*?)(?:\nTags:|$)", b, flags=re.IGNORECASE | re.DOTALL
+        )
         steps_block = m_steps.group(1).strip() if m_steps else ""
         lines = [ln.strip() for ln in steps_block.splitlines() if ln.strip()]
 
@@ -1069,7 +1186,11 @@ def parse_testcases_from_text(text: str, fallback_priority: int) -> List[Dict[st
             continue
 
         try:
-            priority = int(re.findall(r"\d+", priority_str)[0]) if priority_str else fallback_priority
+            priority = (
+                int(re.findall(r"\d+", priority_str)[0])
+                if priority_str
+                else fallback_priority
+            )
         except Exception:
             priority = fallback_priority
 
@@ -1087,7 +1208,9 @@ def parse_testcases_from_text(text: str, fallback_priority: int) -> List[Dict[st
     return results
 
 
-def build_generation_prompt(pbi_text: str, rag_context: str, template_cfg: Optional[Dict[str, Any]]) -> str:
+def build_generation_prompt(
+    pbi_text: str, rag_context: str, template_cfg: Optional[Dict[str, Any]]
+) -> str:
     template_note = ""
     if template_cfg:
         template_note = f"""
@@ -1168,7 +1291,9 @@ if gen_clicked:
         if st.session_state.get("rag_index") is not None:
             rag_context = retrieve_context(st.session_state.pbi_text, k=6)
 
-        prompt = build_generation_prompt(st.session_state.pbi_text, rag_context, active_template_cfg)
+        prompt = build_generation_prompt(
+            st.session_state.pbi_text, rag_context, active_template_cfg
+        )
         logger.info("[GEN] Generating test cases")
         out = call_llm(
             [
@@ -1178,9 +1303,15 @@ if gen_clicked:
             temperature=0.2,
         )
         st.session_state["ado_output"] = out
-        st.session_state["parsed_testcases"] = parse_testcases_from_text(out, fallback_priority=default_priority)
-        logger.info(f"[GEN] Output chars={len(out)} parsed={len(st.session_state['parsed_testcases'])}")
-        log_event("testcases_generated", {"count": len(st.session_state["parsed_testcases"])})
+        st.session_state["parsed_testcases"] = parse_testcases_from_text(
+            out, fallback_priority=default_priority
+        )
+        logger.info(
+            f"[GEN] Output chars={len(out)} parsed={len(st.session_state['parsed_testcases'])}"
+        )
+        log_event(
+            "testcases_generated", {"count": len(st.session_state["parsed_testcases"])}
+        )
     except Exception as e:
         logger.exception("[GEN] Failed")
         st.error(f"Generation failed: {e}")
@@ -1206,7 +1337,9 @@ if parsed:
 
     tc = parsed[selected_idx]
 
-    edit_title = st.text_input("Edit Test Case Title", value=tc["title"], key="edit_title")
+    edit_title = st.text_input(
+        "Edit Test Case Title", value=tc["title"], key="edit_title"
+    )
 
     st.write("Edit Steps / Expected (one per line, format: Action — Expected)")
     default_lines = []
@@ -1248,9 +1381,16 @@ if parsed:
                 "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
             }
             save_approved_example(record)
-            st.success("Saved ✅ This approved test case will be used as an example next time.")
-            logger.info(f"[LEARN] Saved approved example | feature={record['feature']} | title={record['title']}")
-            log_event("testcase_approved", {"title": record["title"], "feature": record["feature"]})
+            st.success(
+                "Saved ✅ This approved test case will be used as an example next time."
+            )
+            logger.info(
+                f"[LEARN] Saved approved example | feature={record['feature']} | title={record['title']}"
+            )
+            log_event(
+                "testcase_approved",
+                {"title": record["title"], "feature": record["feature"]},
+            )
 
             # update current in-memory test case
             tc["title"] = record["title"]
@@ -1260,7 +1400,9 @@ if parsed:
             st.session_state["parsed_testcases"][selected_idx] = tc
 
     with col_b:
-        st.info("Tip: Approve a few real test cases per feature. Output becomes much more consistent.")
+        st.info(
+            "Tip: Approve a few real test cases per feature. Output becomes much more consistent."
+        )
 
 # ==========================================================
 # Step 4: Push Test Cases to ADO
@@ -1268,11 +1410,17 @@ if parsed:
 if parsed:
     st.markdown("## 📤 Push Test Cases to Azure DevOps (Step 4)")
 
-    st.success(f"Parsed ✅ {len(parsed)} test case(s). Active template: {active_template_key or 'None'}")
+    st.success(
+        f"Parsed ✅ {len(parsed)} test case(s). Active template: {active_template_key or 'None'}"
+    )
 
     with st.expander("Optional: Force Area/Iteration"):
-        area_path = st.text_input("System.AreaPath", value="", placeholder="e.g., QA Dhruba")
-        iteration_path = st.text_input("System.IterationPath", value="", placeholder="e.g., QA Dhruba")
+        area_path = st.text_input(
+            "System.AreaPath", value="", placeholder="e.g., QA Dhruba"
+        )
+        iteration_path = st.text_input(
+            "System.IterationPath", value="", placeholder="e.g., QA Dhruba"
+        )
 
     link_to_pbi = None
     if st.session_state.pbi_id.strip().isdigit():
@@ -1281,9 +1429,14 @@ if parsed:
     ado_col1, ado_col2 = st.columns([1, 1])
 
     with ado_col1:
-        if st.button("Push selected to Azure DevOps", disabled=not ado_secrets_ok() or selected_idx is None):
+        if st.button(
+            "Push selected to Azure DevOps",
+            disabled=not ado_secrets_ok() or selected_idx is None,
+        ):
             tc = parsed[int(selected_idx)]
-            steps2, expected2 = apply_template(tc["steps"], tc["expected"], active_template_cfg)
+            steps2, expected2 = apply_template(
+                tc["steps"], tc["expected"], active_template_cfg
+            )
 
             status, resp = create_ado_test_case(
                 title=tc["title"],
@@ -1308,7 +1461,9 @@ if parsed:
             successes, failures = 0, 0
             results = []
             for tc in parsed:
-                steps2, expected2 = apply_template(tc["steps"], tc["expected"], active_template_cfg)
+                steps2, expected2 = apply_template(
+                    tc["steps"], tc["expected"], active_template_cfg
+                )
                 status, resp = create_ado_test_case(
                     title=tc["title"],
                     steps=steps2,
@@ -1342,7 +1497,9 @@ task_tags = st.text_input(
     value="qa; testing",
     placeholder="semicolon separated tags",
 )
-create_tasks_clicked = st.button("Create tasks (Design / Peer Review / Execution)", disabled=not ado_secrets_ok())
+create_tasks_clicked = st.button(
+    "Create tasks (Design / Peer Review / Execution)", disabled=not ado_secrets_ok()
+)
 
 if create_tasks_clicked:
     if not task_pbi_id.strip():
@@ -1351,9 +1508,18 @@ if create_tasks_clicked:
         try:
             pid = int(task_pbi_id.strip())
             task_defs = [
-                ("Test Case Design", "Create test cases based on acceptance criteria and attachments (Figma/screenshots)."),
-                ("Test Case Peer Review", "Peer review test cases for completeness, ISO-29119 alignment, and coverage."),
-                ("Test Case Execution", "Execute test cases and record results; raise bugs for failures."),
+                (
+                    "Test Case Design",
+                    "Create test cases based on acceptance criteria and attachments (Figma/screenshots).",
+                ),
+                (
+                    "Test Case Peer Review",
+                    "Peer review test cases for completeness, ISO-29119 alignment, and coverage.",
+                ),
+                (
+                    "Test Case Execution",
+                    "Execute test cases and record results; raise bugs for failures.",
+                ),
             ]
             created = []
             for t, d in task_defs:
@@ -1380,7 +1546,13 @@ st.markdown("## 📊 Metrics Dashboard")
 
 try:
     if EVENTS_FILE.exists():
-        events = [json.loads(l) for l in EVENTS_FILE.read_text(encoding="utf-8", errors="ignore").splitlines() if l.strip()]
+        events = [
+            json.loads(l)
+            for l in EVENTS_FILE.read_text(
+                encoding="utf-8", errors="ignore"
+            ).splitlines()
+            if l.strip()
+        ]
     else:
         events = []
 except Exception:
@@ -1393,8 +1565,7 @@ if events:
     pushed = [e for e in events if e.get("event") == "testcase_pushed"]
 
     pass_rate = (
-        100 * sum(1 for r in req if r.get("verdict") == "PASS") / len(req)
-        if req else 0
+        100 * sum(1 for r in req if r.get("verdict") == "PASS") / len(req) if req else 0
     )
 
     c1, c2, c3, c4 = st.columns(4)
@@ -1420,7 +1591,9 @@ for m in st.session_state.messages:
     with st.chat_message(m["role"]):
         st.markdown(m["content"])
 
-user_input = st.chat_input("Ask QA questions (and/or ask about the uploaded document)...")
+user_input = st.chat_input(
+    "Ask QA questions (and/or ask about the uploaded document)..."
+)
 if user_input:
     st.session_state.messages.append({"role": "user", "content": user_input})
     save_memory(st.session_state.messages)
@@ -1438,7 +1611,10 @@ if user_input:
     if context:
         model_messages.insert(
             1,
-            {"role": "system", "content": f"DOCUMENT CONTEXT (use this first; do not invent beyond it):\n\n{context}"},
+            {
+                "role": "system",
+                "content": f"DOCUMENT CONTEXT (use this first; do not invent beyond it):\n\n{context}",
+            },
         )
 
     with st.chat_message("assistant"):
