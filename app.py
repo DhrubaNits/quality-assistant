@@ -606,7 +606,7 @@ def ado_create_task(
 # -----------------------------
 import os
 
-os.getenv("OPENAI_API_KEY")
+api_key = os.getenv("OPENAI_API_KEY")
 # api_key = st.secrets.get("OPENAI_API_KEY")
 if not api_key:
     st.error("OPENAI_API_KEY not found. Add it to .streamlit/secrets.toml")
